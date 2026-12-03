@@ -99,16 +99,31 @@
       .nav { min-height: 66px; }
       .navlinks { gap: 14px; font-size: 11px; }
       .navlinks a:nth-child(2), .navlinks a:nth-child(3) { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 54px 0 58px; gap: 36px; }
-      .hero-copy { font-size: 17px; }
-      .photo-frame { justify-self: center; width: min(100%, 390px); }
-      .photo-caption { right: -6px; }
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); align-items: center; padding: 38px 0 48px; gap: 18px; }
+      .hero > div:first-child { min-width: 0; }
+      .hero h1 { font-size: clamp(27px, 7vw, 38px); overflow-wrap: anywhere; }
+      .hero-copy { font-size: 15px; line-height: 1.7; }
+      .hero .kicker { font-size: 9px; letter-spacing: .12em; }
+      .hero .buttons { gap: 8px; margin-top: 20px; }
+      .hero .btn { min-height: 40px; padding: 7px 12px; font-size: 12px; }
+      .photo-frame { justify-self: center; width: 100%; min-width: 0; }
+      .slider { aspect-ratio: 4 / 5; border-radius: 48% 48% 10px 10px; }
+      .photo-caption { right: -5px; bottom: 42px; padding: 9px 11px; font-size: 12px; }
+      .dots { gap: 7px; padding-top: 13px; }
       .section { padding: 62px 0; }
       .course-band { padding: 30px 24px; grid-template-columns: 1fr; }
       .course-grid { grid-template-columns: 1fr; }
       .bio-grid { grid-template-columns: 1fr; gap: 36px; }
       .work-grid,.service-list { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 26px); }
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .76fr); gap: 12px; }
+      .hero h1 { font-size: 25px; }
+      .hero-copy { font-size: 14px; }
+      .hero .btn { padding-inline: 9px; font-size: 11px; }
+      .photo-caption { right: -3px; padding: 7px 8px; font-size: 10px; }
     }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
