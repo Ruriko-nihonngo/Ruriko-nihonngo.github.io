@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F2EA">
   <meta name="description" content="路里子｜在日本生活十年，以邏輯與情境教你說出自己的日文。日文線上課程、客製家教與學術日文指導。">
-  <title>路里子 Ruriko｜把日文說成自己的樣子</title>
+  <title>路里子日文｜路里子 Ruriko</title>
   <style>
     :root {
       color-scheme: light;
@@ -38,7 +38,7 @@
     h1,h2,h3,p { margin-top: 0; }
     h1 { margin: 16px 0 20px; font: 500 clamp(40px, 5.4vw, 66px)/1.35 var(--serif); letter-spacing: .03em; }
     h1 em { color: var(--brand); font-style: normal; }
-    .hero-copy { max-width: 510px; color: var(--muted); font-size: 16px; }
+    .hero-copy { max-width: 510px; color: var(--muted); font-size: 18px; }
     .hero-copy strong { color: var(--heading); font-weight: 500; }
     .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 9px 21px; border: 1px solid var(--brand); border-radius: 999px; background: var(--brand); color: var(--white); text-decoration: none; font-size: 13px; transition: transform .2s, background .2s; }
@@ -55,26 +55,26 @@
     .section { padding: 82px 0; border-top: 1px solid var(--line); }
     .section-head { margin-bottom: 34px; }
     .section-head h2 { margin: 7px 0 0; font: 500 clamp(28px, 3vw, 38px)/1.45 var(--serif); }
-    .section-head p { max-width: 620px; margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+    .section-head p { max-width: 620px; margin: 12px 0 0; color: var(--muted); font-size: 16px; }
     .course-band { padding: 48px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; border-radius: 4px; background: var(--brand); color: var(--white); }
     .course-band .kicker { color: #ead3d6; }
     .course-band h2 { margin: 8px 0; font: 500 clamp(26px, 3.4vw, 38px)/1.45 var(--serif); }
-    .course-band p { max-width: 650px; margin: 0; color: #f2e7e7; font-size: 14px; }
+    .course-band p { max-width: 650px; margin: 0; color: #f2e7e7; font-size: 16px; }
     .course-band .btn { color: var(--brand); background: var(--paper); border-color: var(--paper); white-space: nowrap; }
     .course-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 20px; }
     .course-card { padding: 23px; background: var(--white); border: 1px solid var(--line); }
     .course-card .tag { color: var(--brand); font-size: 11px; letter-spacing: .08em; }
     .course-card h3 { margin: 8px 0; font: 500 19px var(--serif); }
-    .course-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .course-card p { margin: 0; color: var(--muted); font-size: 15px; }
     .bio-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
-    .bio-copy { color: var(--muted); font-size: 14px; }
+    .bio-copy { color: var(--muted); font-size: 16px; }
     .bio-copy p { margin-bottom: 18px; }
     .bio-sign { color: var(--brand); font: italic 24px var(--serif); }
     .credentials { display: grid; gap: 22px; }
     .credential-group { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
     .credential-group h3 { margin-bottom: 12px; color: var(--brand); font-size: 12px; letter-spacing: .12em; }
     .credential-group ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
-    .credential-group li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
+    .credential-group li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; }
     .hint { position: relative; flex: 0 0 auto; width: 22px; height: 22px; padding: 0; border: 1px solid #bda9a7; border-radius: 50%; background: transparent; color: var(--brand); font-size: 12px; font-weight: 700; cursor: help; }
     .hint::after { content: attr(data-tip); position: absolute; z-index: 3; right: 0; bottom: calc(100% + 10px); width: min(290px, 78vw); padding: 12px 14px; border-radius: 4px; background: var(--heading); color: white; font-size: 12px; font-weight: 400; line-height: 1.7; text-align: left; opacity: 0; visibility: hidden; transform: translateY(4px); transition: .18s; pointer-events: none; }
     .hint:hover::after,.hint:focus-visible::after,.hint.open::after { opacity: 1; visibility: visible; transform: translateY(0); }
@@ -82,14 +82,14 @@
     .work-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
     .work-card { padding: 22px; border-top: 2px solid var(--brand); background: var(--white); }
     .work-card h3 { margin: 0 0 12px; font: 500 17px var(--serif); }
-    .work-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .work-card p { margin: 0; color: var(--muted); font-size: 15px; }
     .service-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
     .service { padding: 24px; border: 1px solid var(--line); }
     .service h3 { margin: 0 0 12px; color: var(--brand); font: 500 18px var(--serif); }
-    .service p { margin: 0; color: var(--muted); font-size: 13px; }
+    .service p { margin: 0; color: var(--muted); font-size: 15px; }
     .contact-box { padding: 48px 24px; text-align: center; background: #efe7df; }
     .contact-box h2 { margin: 7px 0 12px; font: 500 30px var(--serif); }
-    .contact-box p { margin: 0 auto; max-width: 540px; color: var(--muted); font-size: 14px; }
+    .contact-box p { margin: 0 auto; max-width: 540px; color: var(--muted); font-size: 16px; }
     footer { padding: 26px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
     .sources { margin-top: 10px; font-size: 10px; }
@@ -100,6 +100,7 @@
       .navlinks { gap: 14px; font-size: 11px; }
       .navlinks a:nth-child(2), .navlinks a:nth-child(3) { display: none; }
       .hero { grid-template-columns: 1fr; padding: 54px 0 58px; gap: 36px; }
+      .hero-copy { font-size: 17px; }
       .photo-frame { justify-self: center; width: min(100%, 390px); }
       .photo-caption { right: -6px; }
       .section { padding: 62px 0; }
@@ -125,40 +126,22 @@
     <div class="wrap hero">
       <div>
         <div class="kicker">JAPANESE, IN YOUR OWN WORDS</div>
-        <h1>學會日文，<br>也學會用日文<br><em>做自己。</em></h1>
+        <h1><em>路里子日文</em></h1>
         <p class="hero-copy">嗨，我是路里子。在日本生活十年，從研究室、職場到日常對話，陪你聽懂語言裡的細節，慢慢說出真正想說的話。</p>
-        <div class="buttons"><a class="btn" href="#courses">看看線上課程</a><a class="btn outline" href="#about">認識路里子</a></div>
+        <div class="buttons"><a class="btn outline" href="#about">認識路里子</a><a class="btn" href="#courses">看看線上課程</a></div>
       </div>
       <div class="photo-frame" aria-label="路里子的照片輪播">
         <div class="slider" id="slider">
-          <img class="slide active" src="assets/311da286-1c1e-4988-819b-6c1d6daba377.jfif" alt="路里子的生活照片" fetchpriority="high">
-          <img class="slide" src="assets/4f4c466c-366c-42e5-a575-8abe05cd2a5d.jfif" alt="路里子的生活照片" loading="lazy">
-          <img class="slide" src="assets/79fd7918-7fe4-4b90-9695-ed3e766fa82b.jfif" alt="路里子的生活照片" loading="lazy">
-          <img class="slide" src="assets/c08700c3-e615-4976-93fb-3b6245e84e97.jfif" alt="路里子的生活照片" loading="lazy">
+          <img class="slide active" src="assets/1.jfif" alt="路里子的生活照片" fetchpriority="high">
+          <img class="slide" src="assets/2.jfif" alt="路里子的生活照片" loading="lazy">
         </div>
-        <div class="photo-caption">在日本的日子，和日文一起。</div>
+        <div class="photo-caption">路里子。</div>
         <div class="dots" aria-label="選擇照片">
           <button class="dot" type="button" aria-label="第 1 張照片" aria-current="true"></button>
           <button class="dot" type="button" aria-label="第 2 張照片" aria-current="false"></button>
-          <button class="dot" type="button" aria-label="第 3 張照片" aria-current="false"></button>
-          <button class="dot" type="button" aria-label="第 4 張照片" aria-current="false"></button>
         </div>
       </div>
     </div>
-
-    <section class="section" id="courses">
-      <div class="wrap">
-        <div class="course-band">
-          <div><div class="kicker">LEARN AT YOUR OWN PACE</div><h2>把日文學進生活裡</h2><p>線上課程正在準備中。從文法、語感到真實情境，讓你不只知道怎麼說，也知道在什麼時候、為什麼這樣說。</p></div>
-          <a class="btn" href="#contact">課程即將推出</a>
-        </div>
-        <div class="course-grid">
-          <article class="course-card"><span class="tag">FOUNDATION</span><h3>日文邏輯與語感</h3><p>拆解相似句型的細微差異，理解日文如何組織想法。</p></article>
-          <article class="course-card"><span class="tag">REAL CONVERSATION</span><h3>情境會話練習</h3><p>從旅行、追星到工作場景，練習自然又符合情境的表達。</p></article>
-          <article class="course-card"><span class="tag">READING ROOM</span><h3>日文深度閱讀</h3><p>陪你讀文學、哲學與論文，累積閱讀長文的能力。</p></article>
-        </div>
-      </div>
-    </section>
 
     <section class="section" id="about">
       <div class="wrap">
@@ -209,6 +192,20 @@
 
     <section class="section" id="contact">
       <div class="wrap contact-box"><div class="kicker">LET'S TALK</div><h2>讓日文，帶你去想去的地方。</h2><p>線上課程與個別教學資訊即將整理上線。歡迎先透過 GitHub 聯絡，或追蹤頁面更新。</p><div class="buttons" style="justify-content:center"><a class="btn" href="https://github.com/Ruriko-nihonngo">聯絡路里子</a><a class="btn outline" href="#courses">回到課程介紹</a></div></div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="wrap">
+        <div class="course-band">
+          <div><div class="kicker">LEARN AT YOUR OWN PACE</div><h2>把日文學進生活裡</h2><p>線上課程正在準備中。從文法、語感到真實情境，讓你不只知道怎麼說，也知道在什麼時候、為什麼這樣說。</p></div>
+          <a class="btn" href="#contact">課程即將推出</a>
+        </div>
+        <div class="course-grid">
+          <article class="course-card"><span class="tag">FOUNDATION</span><h3>日文邏輯與語感</h3><p>拆解相似句型的細微差異，理解日文如何組織想法。</p></article>
+          <article class="course-card"><span class="tag">REAL CONVERSATION</span><h3>情境會話練習</h3><p>從旅行、追星到工作場景，練習自然又符合情境的表達。</p></article>
+          <article class="course-card"><span class="tag">READING ROOM</span><h3>日文深度閱讀</h3><p>陪你讀文學、哲學與論文，累積閱讀長文的能力。</p></article>
+        </div>
+      </div>
     </section>
   </main>
   <footer><div class="wrap"><div class="footer-inner"><span>© 2026 路里子 Ruriko</span><span>在語言裡，成為更自在的自己。</span></div>
