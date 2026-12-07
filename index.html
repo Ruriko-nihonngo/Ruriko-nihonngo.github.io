@@ -69,6 +69,10 @@
     .bio-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
     .bio-copy { color: var(--muted); font-size: 17px; }
     .bio-copy p { margin-bottom: 18px; }
+    .bio-scroll { max-height: 520px; overflow-y: auto; padding: 4px 18px 4px 0; scrollbar-width: thin; scrollbar-color: var(--brand) var(--line); }
+    .bio-scroll::-webkit-scrollbar { width: 8px; }
+    .bio-scroll::-webkit-scrollbar-track { background: var(--line); border-radius: 8px; }
+    .bio-scroll::-webkit-scrollbar-thumb { background: var(--brand); border-radius: 8px; }
     .bio-sign { color: var(--brand); font: italic 24px var(--serif); }
     .credentials { display: grid; gap: 22px; }
     .credential-group { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
@@ -83,6 +87,9 @@
     .work-card { padding: 22px; border-top: 2px solid var(--brand); background: var(--white); }
     .work-card h3 { margin: 0 0 12px; font: 500 17px var(--serif); }
     .work-card p { margin: 0; color: var(--muted); font-size: 17px; }
+    .teaching-story { max-width: 920px; padding: 30px 34px; border-left: 3px solid var(--brand); background: var(--white); color: var(--muted); font-size: 18px; line-height: 1.9; }
+    .teaching-story p { margin: 0 0 18px; }
+    .teaching-story p:last-child { margin-bottom: 0; }
     .service-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
     .service { padding: 24px; border: 1px solid var(--line); }
     .service h3 { margin: 0 0 12px; color: var(--brand); font: 500 18px var(--serif); }
@@ -149,11 +156,21 @@
         <div class="slider" id="slider">
           <img class="slide active" src="assets/1.jfif" alt="路里子的生活照片" fetchpriority="high">
           <img class="slide" src="assets/2.jfif" alt="路里子的生活照片" loading="lazy">
+          <img class="slide" src="assets/3.jfif" alt="路里子的生活照片" loading="lazy">
+          <img class="slide" src="assets/4.jfif" alt="路里子的生活照片" loading="lazy">
+          <img class="slide" src="assets/5.jfif" alt="路里子的生活照片" loading="lazy">
+          <img class="slide" src="assets/6.jfif" alt="路里子的生活照片" loading="lazy">
+          <img class="slide" src="assets/7.jfif" alt="路里子的生活照片" loading="lazy">
         </div>
         <div class="photo-caption">路里子。</div>
         <div class="dots" aria-label="選擇照片">
           <button class="dot" type="button" aria-label="第 1 張照片" aria-current="true"></button>
           <button class="dot" type="button" aria-label="第 2 張照片" aria-current="false"></button>
+          <button class="dot" type="button" aria-label="第 3 張照片" aria-current="false"></button>
+          <button class="dot" type="button" aria-label="第 4 張照片" aria-current="false"></button>
+          <button class="dot" type="button" aria-label="第 5 張照片" aria-current="false"></button>
+          <button class="dot" type="button" aria-label="第 6 張照片" aria-current="false"></button>
+          <button class="dot" type="button" aria-label="第 7 張照片" aria-current="false"></button>
         </div>
       </div>
     </div>
@@ -162,15 +179,18 @@
       <div class="wrap">
         <div class="section-head"><div class="kicker">ABOUT RURIKO</div><h2>關於路里子</h2></div>
         <div class="bio-grid">
-          <div class="bio-copy">
-            <p>嗨，我是路里子！我在日本住了十年，目前在北海道大學文學院念博士班，研究日本文學。這十年裡，我在百貨公司和滑雪場做過翻譯，也當過櫃姐、賣過手機。工作要用日文，寫八萬字的碩士論文要用日文，下班後跟朋友泡湯、聽團、聊心事，用的也是日文。</p>
-            <p>我喜歡用邏輯教日文。兩句話文法都對，為什麼聽起來一個像在關心，一個卻像在催人？我會把它們放進一段有趣的對話裡，讓你聽出差別。等你真的遇到類似的場面，就能想起那個例子，知道自己想怎麼說。</p>
-            <p>有學生從基礎開始跟我學，後來聽得懂偶像在演唱會上聊什麼，去日本還跑去問玩柏青哥的阿北有什麼中獎技巧。也有學生來找我時已經考過 N1，連自我介紹都會卡住。一年後，我們可以整堂課用日文聊價值觀、聊夢想，還能聊他最熟悉的專業。</p>
-            <p>我希望你也能用日文做自己喜歡的事。換了一種語言，還是能講自己的笑話、說出真正的想法，讓對方認識原本的你。</p>
+          <div class="bio-copy bio-scroll" tabindex="0" role="region" aria-label="路里子的自傳，可在此區域上下捲動">
+            <p>嗨，我是路里子！我在日本住了十年，目前在北海道大學就讀博士班，研究領域是日本近代文學及作家思想史。在台灣就讀東吳大學日文系的時候，我的校內成績很好、有Ｎ1證照，但是來日本之後卻什麼都講不出口。我的教授初次見面就跟我說「現在の日本語能力では八万字の修士論文を書くのは難しいでしょう。（以你現在的日文能力，應該是寫不出八萬字的碩士論文）」。從那之後，我就開始精進自己考試以外的日文實力，包括日常會話、學術發表以及論文寫作等。終於，順利交出了碩士論文，並且在進博班後同一位教授幫我寫推薦信時，説我「日本語には全く不自由がありません。（她在使用日文上沒有任何的障礙）」。</p>
+            <p>在日本的十年，除了要在學術界生存、需要有可以跟日本人競爭機會的學術日文以外，我也因為打工及人際關係需求，將自己的日常日文，及深聊日文練得隨心所欲。我發現很多中文直翻的日文，其實在日文中聽起來的效果跟中文預期的其實是不一樣的，也發現台灣人常常覺得日文說話都說一半，但其實對方已經說完了。這是語言之間的隔閡，而我、就是橫跨語言隔閡的成功案例。我的日文學習經歷15年，但我想將我跌跌撞撞的15年都濃縮在課程裡，變成大家學好日文的捷徑。</p>
+            <p>很多日文很好的人，從小就有強大的日文興趣，無論是動漫、日劇或旅遊等。而我在進東吳日文之前是對任何日文或日本相關的東西沒有興趣的，我只是想要學第二外語而已。我進日文系時，身邊的同學甚至有些已經考過N2，N1了，但我連五十音都不知道。但15年後的現在，我其實可以很有自信的說，我的日文能力是台灣人的前幾％。</p>
+            <p>在我心中，日文好的定義是：能用日文做所有想做的事。</p>
+            <p>在日常我有知心好友，可以一起泡湯、聽團、看棒球、旅行。在工作場域中我可以對日本客人銷售，並拿到好業績，甚至跟我買產品的客人還會特地帶禮物來送給我。而在學術領域中，我的學術能力，是可以寫出日文論文投稿期刊跟日文母語者競爭刊登機會的。</p>
+            <p>我平時都用日文思考，我的中文能力停在大學為止，其實很多很複雜的概念跟想法我想要說中文還需要先用日文表達才能翻譯成中文。</p>
+            <p>日文腦來自大家說的「語感」，一般認為「語感」是大量接觸培養出來的，但就如同我上述，我原本對日文文化是沒有任何興趣的，但我卻可以學得很好。這其實是因為我非常擅長觀察、模仿，以及分析。我在學日文上課時、或跟日文母語者相處時，其實都是先觀察他們用了什麼用法，再來背起來模仿，到這個階段其實已經會用了，但我不會滿足於此。上課的時候我會一直思考：老師說兩個文法差不多的話，那到底什麼時候要用哪一個？以及：兩個文法一個比較委婉一個比較嚴謹，那到底什麼場景對象要用哪個？這些問題都被我帶來日本了，我在日常中觀察身邊的日文母語者的用法時，會包含他們的性格及當時的狀況一起考量進去，然後思考如果是自己的話這個情況直覺會想用哪個文法？哪裡不一樣？就這樣過了十年，在人際關係上日文已經不是我的障礙、而是我的助力了。</p>
+            <p>語感很美好，但是要培養需要花費大量的成本，不管是時間或金錢。可是，我用文化邏輯解釋的文法，可以幫助各位同學從根本理解日文，在使用時不靠感覺，而是可以有意識地說出符合自己個性、具有預期效果的日文。</p>
             <!-- <div class="bio-sign">路里子</div> -->
-          </div>
-          <div class="credentials">
-            <div class="credential-group"><h3>學歷</h3><ul><li>東吳大學日文系</li><li>北海道大學文學院碩士</li><li>北海道大學文學院博士在學</li></ul></div>
+          </div>          <div class="credentials">
+            <div class="credential-group"><h3>學歷</h3><ul><li>東吳大學日本語文學系 學士</li><li>北海道大學文學院 碩士</li><li>北海道大學文學院 博士班在學</li></ul></div>
             <div class="credential-group"><h3>研究與獎學金</h3><ul>
               <li><span>2015 大專生研究計畫研究創作獎</span><button class="hint" type="button" aria-label="了解大專生研究創作獎難度" data-tip="需提出研究計畫並完成大專生研究；成果經專業審查，另設研究創作獎肯定優良成果。屬於需要長期投入研究與寫作的競爭型成果。" aria-expanded="false">?</button></li>
               <li><span>2017–2020 交流協會獎學金</span><button class="hint" type="button" aria-label="了解交流協會獎學金難度" data-tip="日本台灣交流協會獎學金依年度及類別甄選；碩博士留學生需提交申請資料並經考試或審查。獲獎代表通過正式選拔，競爭程度依年度和名額而異。" aria-expanded="false">?</button></li>
@@ -194,6 +214,16 @@
       </div>
     </section>
 
+    <section class="section" id="teaching-story">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">TEACHING STORY</div><h2>教學經驗</h2></div>
+        <div class="teaching-story">
+          <p>當客製化家教的這幾年，我遇過各種程度各種需求的學生，但我90%以上都可以帶著他們進步，並讓他們有持續學習的動力。</p>
+          <p>有學生從基礎開始跟我學，後來聽得懂偶像在說什麼，去日本還跑去問玩柏青哥的阿伯有什麼中獎技巧。也有學生已經考過N1，但連自我介紹都不順暢，但在跟我上課後，可以聊自己的價值觀，甚至專業領域。最大部分的學生是學完基礎，但無法統整文法也無法活用，導致很難進入下一步的。我是行走的教科書，所以對這樣的學生我不需要用課本，我可以在對話中知道他們文法哪裡理解不足，直接在需要加深理解的時候補充。這群學生的反應常常是：原來我講得出這麼難的事！對，沒錯，其實不用學到很高級，你已經有說話的潛力了。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="teaching">
       <div class="wrap">
         <div class="section-head"><div class="kicker">LESSONS & SUPPORT</div><h2>一起學習的方向</h2><p>依你的目標與程度客製規劃；不確定從哪裡開始，也可以先聊聊。</p></div>
@@ -209,7 +239,7 @@
       <div class="wrap">
         <div class="course-band">
           <div><div class="kicker">LEARN AT YOUR OWN PACE</div><h2>把日文學進生活裡</h2><p>線上課程正在準備中。從文法、語感到真實情境，讓你不只知道怎麼說，也知道在什麼時候、為什麼這樣說。</p></div>
-          <a class="btn" href="#contact">課程即將推出</a>
+          <a class="btn" href="https://ruriko93.kaik.io/" target="_blank" rel="noopener">前往線上課程</a>
         </div>
         <div class="course-grid">
           <article class="course-card"><span class="tag">FOUNDATION</span><h3>日文邏輯與語感</h3><p>拆解相似句型的細微差異，理解日文如何組織想法。</p></article>
@@ -223,10 +253,9 @@
       <div class="wrap contact-box">
         <div class="kicker">LET'S TALK</div>
         <h2>讓日文，帶你去想去的地方。</h2>
-        <p>線上課程與個別教學資訊即將整理上線。歡迎透過客服信箱或電話聯絡。</p>
+        <p>線上課程與個別教學資訊，歡迎透過客服信箱聯絡。</p>
         <div class="buttons" style="justify-content:center">
           <a class="btn" href="mailto:Ruriko.nihonngo@gmail.com">客服信箱：Ruriko.nihonngo@gmail.com</a>
-          <a class="btn outline" href="tel:+886983579216">客服電話：+886 983579216</a>
         </div>
       </div>
     </section>
@@ -265,5 +294,8 @@
   </script>
 </body>
 </html>
+
+
+
 
 
