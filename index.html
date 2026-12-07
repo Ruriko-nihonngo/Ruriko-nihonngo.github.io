@@ -69,10 +69,15 @@
     .bio-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
     .bio-copy { color: var(--muted); font-size: 17px; }
     .bio-copy p { margin-bottom: 18px; }
-    .bio-scroll { max-height: 380px; overflow-y: auto; padding: 4px 18px 4px 0; scrollbar-width: thin; scrollbar-color: var(--brand) var(--line); }
-    .bio-scroll::-webkit-scrollbar { width: 8px; }
+    .bio-scroll-wrap { position: relative; }
+    .bio-scroll-wrap::after { content: ""; position: absolute; z-index: 1; right: 10px; bottom: 0; left: 0; height: 62px; background: linear-gradient(transparent, var(--paper)); pointer-events: none; opacity: 1; transition: opacity .2s; }
+    .bio-scroll-wrap.at-end::after { opacity: 0; }
+    .bio-scroll { max-height: 380px; overflow-y: auto; padding: 4px 18px 28px 0; scrollbar-width: auto; scrollbar-color: var(--brand) var(--line); scrollbar-gutter: stable; }
+    .bio-scroll::-webkit-scrollbar { width: 12px; }
     .bio-scroll::-webkit-scrollbar-track { background: var(--line); border-radius: 8px; }
     .bio-scroll::-webkit-scrollbar-thumb { background: var(--brand); border-radius: 8px; }
+    .bio-scroll-hint { position: absolute; z-index: 2; right: 24px; bottom: 8px; left: 0; width: fit-content; margin: auto; padding: 5px 13px; border-radius: 999px; background: var(--brand); color: var(--white); font-size: 12px; line-height: 1.5; box-shadow: 0 3px 12px #30282c24; pointer-events: none; transition: opacity .2s, transform .2s; }
+    .bio-scroll-wrap.at-end .bio-scroll-hint { opacity: 0; transform: translateY(6px); }
     .bio-sign { color: var(--brand); font: italic 24px var(--serif); }
     .credentials { display: grid; gap: 22px; }
     .credential-group { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
@@ -179,6 +184,7 @@
       <div class="wrap">
         <div class="section-head"><div class="kicker">ABOUT RURIKO</div><h2>關於路里子</h2></div>
         <div class="bio-grid">
+          <div class="bio-scroll-wrap">
           <div class="bio-copy bio-scroll" tabindex="0" role="region" aria-label="路里子的自傳，可在此區域上下捲動">
             <p>嗨，我是路里子！我在日本住了十年，目前在北海道大學就讀博士班，研究領域是日本近代文學及作家思想史。在台灣就讀東吳大學日文系的時候，我的校內成績很好、有Ｎ1證照，但是來日本之後卻什麼都講不出口。我的教授初次見面就跟我說「現在の日本語能力では八万字の修士論文を書くのは難しいでしょう。（以你現在的日文能力，應該是寫不出八萬字的碩士論文）」。從那之後，我就開始精進自己考試以外的日文實力，包括日常會話、學術發表以及論文寫作等。終於，順利交出了碩士論文，並且在進博班後同一位教授幫我寫推薦信時，説我「日本語には全く不自由がありません。（她在使用日文上沒有任何的障礙）」。</p>
             <p>在日本的十年，除了要在學術界生存、需要有可以跟日本人競爭機會的學術日文以外，我也因為打工及人際關係需求，將自己的日常日文，及深聊日文練得隨心所欲。我發現很多中文直翻的日文，其實在日文中聽起來的效果跟中文預期的其實是不一樣的，也發現台灣人常常覺得日文說話都說一半，但其實對方已經說完了。這是語言之間的隔閡，而我、就是橫跨語言隔閡的成功案例。我的日文學習經歷15年，但我想將我跌跌撞撞的15年都濃縮在課程裡，變成大家學好日文的捷徑。</p>
@@ -189,7 +195,10 @@
             <p>日文腦來自大家說的「語感」，一般認為「語感」是大量接觸培養出來的，但就如同我上述，我原本對日文文化是沒有任何興趣的，但我卻可以學得很好。這其實是因為我非常擅長觀察、模仿，以及分析。我在學日文上課時、或跟日文母語者相處時，其實都是先觀察他們用了什麼用法，再來背起來模仿，到這個階段其實已經會用了，但我不會滿足於此。上課的時候我會一直思考：老師說兩個文法差不多的話，那到底什麼時候要用哪一個？以及：兩個文法一個比較委婉一個比較嚴謹，那到底什麼場景對象要用哪個？這些問題都被我帶來日本了，我在日常中觀察身邊的日文母語者的用法時，會包含他們的性格及當時的狀況一起考量進去，然後思考如果是自己的話這個情況直覺會想用哪個文法？哪裡不一樣？就這樣過了十年，在人際關係上日文已經不是我的障礙、而是我的助力了。</p>
             <p>語感很美好，但是要培養需要花費大量的成本，不管是時間或金錢。可是，我用文化邏輯解釋的文法，可以幫助各位同學從根本理解日文，在使用時不靠感覺，而是可以有意識地說出符合自己個性、具有預期效果的日文。</p>
             <!-- <div class="bio-sign">路里子</div> -->
-          </div>          <div class="credentials">
+          </div>
+          <div class="bio-scroll-hint" aria-hidden="true">↓ 向下滑動閱讀完整自傳</div>
+          </div>
+          <div class="credentials">
             <div class="credential-group"><h3>學歷</h3><ul><li>東吳大學日本語文學系 學士</li><li>北海道大學文學院 碩士</li><li>北海道大學文學院 博士班在學</li></ul></div>
             <div class="credential-group"><h3>研究與獎學金</h3><ul>
               <li><span>2015 大專生研究計畫研究創作獎</span><button class="hint" type="button" aria-label="了解大專生研究創作獎難度" data-tip="需提出研究計畫並完成大專生研究；成果經專業審查，另設研究創作獎肯定優良成果。屬於需要長期投入研究與寫作的競爭型成果。" aria-expanded="false">?</button></li>
@@ -283,6 +292,11 @@
       frame.addEventListener('focusin', () => clearInterval(timer));
       frame.addEventListener('focusout', reset);
       start();
+      const bioScroll = document.querySelector('.bio-scroll');
+      const bioWrap = document.querySelector('.bio-scroll-wrap');
+      const updateBioScrollHint = () => bioWrap.classList.toggle('at-end', bioScroll.scrollTop + bioScroll.clientHeight >= bioScroll.scrollHeight - 4);
+      bioScroll.addEventListener('scroll', updateBioScrollHint, { passive: true });
+      updateBioScrollHint();
       document.querySelectorAll('.hint').forEach((button) => button.addEventListener('click', () => {
         const open = button.classList.toggle('open');
         button.setAttribute('aria-expanded', String(open));
@@ -294,6 +308,7 @@
   </script>
 </body>
 </html>
+
 
 
 
