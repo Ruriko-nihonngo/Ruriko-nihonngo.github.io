@@ -105,7 +105,7 @@
     footer { padding: 26px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
     .visitor-count { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 20px auto 8px; color: var(--muted); font-size: 13px; }
-    .visitor-count-number { min-width: 42px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--brand); font-weight: 700; text-align: center; }
+    .visitor-count img { display: block; min-height: 22px; }
     .visitor-count-source { color: var(--muted); font-size: 10px; text-align: center; }
     .sources { margin-top: 10px; font-size: 10px; }
     .sources a { margin-right: 12px; text-underline-offset: 2px; }
@@ -273,25 +273,12 @@
     </section>
   </main>
   <footer><div class="wrap"><div class="footer-inner"><span>© 2026 路里子 Ruriko</span><span>在語言裡，成為更自在的自己。</span></div>
-    <div class="visitor-count"><span>本站累計瀏覽</span><span id="visitorCount" class="visitor-count-number" aria-live="polite">載入中</span><span>次</span></div>
-    <div class="visitor-count-source">計數服務由 <a href="https://counterapi.com/" target="_blank" rel="noopener">CounterAPI</a> 提供</div>
+    <div class="visitor-count"><span>本站瀏覽次數</span><img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fruriko-nihonngo.github.io%2F&amp;label=%E8%A8%AA%E5%AE%A2&amp;icon=eye&amp;color=%2378263F&amp;message=%E7%B4%AF%E8%A8%88&amp;style=flat&amp;tz=Asia%2FTaipei" alt="本站今日與累計瀏覽次數" loading="lazy"></div>
+    <div class="visitor-count-source">計數服務由 <a href="https://hitscounter.dev/" target="_blank" rel="noopener">HitsCounter.dev</a> 提供（徽章同時顯示今日與累計次數）</div>
     <div class="sources">事蹟說明參考：<a href="https://www.koryu.or.jp/Portals/0/taipei/2026/0202/CH_guideline_2027.pdf" target="_blank" rel="noopener">日本台灣交流協會獎學金簡章</a><a href="https://www.jstage.jst.go.jp/article/jims/12/1/12_1/_article/-char/ja/" target="_blank" rel="noopener">日本文學與日本語學會發表研究</a><a href="https://sophia-kokubun.jp/" target="_blank" rel="noopener">學術期刊審查流程範例</a></div>
   </div></footer>
   <script>
     (() => {
-      const visitorCount = document.getElementById('visitorCount');
-      fetch('https://counterapi.com/api/ruriko-nihonngo.github.io/view/homepage', { cache: 'no-store' })
-        .then((response) => {
-          if (!response.ok) throw new Error('Counter request failed');
-          return response.json();
-        })
-        .then((data) => {
-          visitorCount.textContent = Number(data.value).toLocaleString('zh-TW');
-        })
-        .catch(() => {
-          visitorCount.textContent = '暫時無法載入';
-          visitorCount.setAttribute('aria-label', '瀏覽次數暫時無法載入');
-        });
       const slides = [...document.querySelectorAll('.slide')];
       const dots = [...document.querySelectorAll('.dot')];
       const frame = document.querySelector('.photo-frame');
