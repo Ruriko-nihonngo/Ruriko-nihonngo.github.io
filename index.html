@@ -1,287 +1,160 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F2EA">
-  <meta name="description" content="路里子｜在日本生活十年，以邏輯與情境教你說出自己的日文。日文線上課程、客製家教與學術日文指導。">
-  <title>路里子 Ruriko｜日文教學</title>
+  <meta name="description" content="路里子 Ruriko｜在日本生活近十年，以文化邏輯與情境教日文，陪你用日文做想做的事。">
+  <title>路里子 Ruriko｜日文教學與學習筆記</title>
+  <link rel="stylesheet" href="/assets/site.css">
   <style>
-    :root {
-      color-scheme: light;
-      --brand: #78263F;
-      --heading: #30282C;
-      --paper: #F7F2EA;
-      --ink: #30282C;
-      --muted: #756C6F;
-      --line: #E5DCD7;
-      --white: #FFFCF8;
-      --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.85; }
-    a { color: inherit; }
-    button { font: inherit; }
-    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-    .topbar { position: sticky; top: 0; z-index: 10; background: rgba(247,242,234,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
-    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .logo { text-decoration: none; color: var(--brand); font-family: var(--serif); font-weight: 700; font-size: 20px; letter-spacing: .08em; white-space: nowrap; }
-    .logo small { display: block; margin-top: -5px; color: var(--muted); font: 9px var(--sans); letter-spacing: .25em; }
-    .navlinks { display: flex; align-items: center; gap: 27px; font-size: 14px; color: var(--heading); }
-    .navlinks a { text-decoration: none; }
-    .navlinks a:hover { color: var(--brand); }
-    .navlinks .nav-cta { padding: 8px 16px; border-radius: 999px; color: var(--white); background: var(--brand); }
-    .hero { padding: 64px 0 82px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(36px, 7vw, 92px); }
-    .kicker { color: var(--brand); font-size: 12px; font-weight: 700; letter-spacing: .22em; }
-    h1,h2,h3,p { margin-top: 0; }
-    h1 { margin: 16px 0 20px; font: 500 clamp(40px, 5.4vw, 66px)/1.35 var(--serif); letter-spacing: .03em; }
-    h1 em { color: var(--brand); font-style: normal; }
-    .hero-copy { max-width: 510px; color: var(--muted); font-size: 18px; }
-    .hero-copy strong { color: var(--heading); font-weight: 500; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 9px 21px; border: 1px solid var(--brand); border-radius: 999px; background: var(--brand); color: var(--white); text-decoration: none; font-size: 15px; transition: transform .2s, background .2s; }
-    .btn:hover { transform: translateY(-2px); background: #632035; }
-    .btn.outline { color: var(--brand); background: transparent; }
-    .photo-frame { position: relative; max-width: 480px; width: 100%; justify-self: end; }
-    .slider { position: relative; overflow: hidden; aspect-ratio: 4 / 4.7; border-radius: 48% 48% 12px 12px; background: #e9e0d7; }
-    .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
-    .slide.active { opacity: 1; }
-    .photo-caption { position: absolute; right: -18px; bottom: 50px; padding: 13px 19px; background: var(--white); color: var(--brand); font: 16px var(--serif); box-shadow: 0 8px 30px #30282c12; }
-    .dots { display: flex; justify-content: center; align-items: center; gap: 9px; padding-top: 18px; }
-    .dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #c9b9b6; cursor: pointer; transition: .2s; }
-    .dot[aria-current="true"] { width: 25px; border-radius: 9px; background: var(--brand); }
-    .section { padding: 82px 0; border-top: 1px solid var(--line); }
-    .section-head { margin-bottom: 34px; }
-    .section-head h2 { margin: 7px 0 0; font: 500 clamp(28px, 3vw, 38px)/1.45 var(--serif); }
-    .section-head p { max-width: 620px; margin: 12px 0 0; color: var(--muted); font-size: 17px; }
-    .course-band { padding: 48px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; border-radius: 4px; background: var(--brand); color: var(--white); }
-    .course-band .kicker { color: #ead3d6; }
-    .course-band h2 { margin: 8px 0; font: 500 clamp(26px, 3.4vw, 38px)/1.45 var(--serif); }
-    .course-band p { max-width: 650px; margin: 0; color: #f2e7e7; font-size: 17px; }
-    .course-band .btn { color: var(--brand); background: var(--paper); border-color: var(--paper); white-space: nowrap; }
-    .course-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 20px; }
-    .course-card { padding: 23px; background: var(--white); border: 1px solid var(--line); }
-    .course-card .tag { color: var(--brand); font-size: 11px; letter-spacing: .08em; }
-    .course-card h3 { margin: 8px 0; font: 500 19px var(--serif); }
-    .course-card p { margin: 0; color: var(--muted); font-size: 17px; }
-    .bio-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
-    .bio-copy { color: var(--muted); font-size: 17px; }
-    .bio-copy p { margin-bottom: 18px; }
-    .bio-scroll-wrap { position: relative; }
-    .bio-scroll-wrap::after { content: ""; position: absolute; z-index: 1; right: 10px; bottom: 0; left: 0; height: 62px; background: linear-gradient(transparent, var(--paper)); pointer-events: none; opacity: 1; transition: opacity .2s; }
-    .bio-scroll-wrap.at-end::after { opacity: 0; }
-    .bio-scroll { max-height: 380px; overflow-y: auto; padding: 4px 18px 28px 0; scrollbar-width: auto; scrollbar-color: var(--brand) var(--line); scrollbar-gutter: stable; }
-    .bio-scroll::-webkit-scrollbar { width: 12px; }
-    .bio-scroll::-webkit-scrollbar-track { background: var(--line); border-radius: 8px; }
-    .bio-scroll::-webkit-scrollbar-thumb { background: var(--brand); border-radius: 8px; }
-    .bio-scroll-hint { position: absolute; z-index: 2; right: 24px; bottom: 8px; left: 0; width: fit-content; margin: auto; padding: 5px 13px; border-radius: 999px; background: var(--brand); color: var(--white); font-size: 12px; line-height: 1.5; box-shadow: 0 3px 12px #30282c24; pointer-events: none; transition: opacity .2s, transform .2s; }
-    .bio-scroll-wrap.at-end .bio-scroll-hint { opacity: 0; transform: translateY(6px); }
-    .bio-sign { color: var(--brand); font: italic 24px var(--serif); }
-    .credentials { display: grid; gap: 22px; }
-    .credential-group { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-    .credential-group h3 { margin-bottom: 12px; color: var(--brand); font-size: 22px; letter-spacing: .08em; }
-    .credential-group ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
-    .credential-group li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 17px; }
-    .hint { position: relative; flex: 0 0 auto; width: 22px; height: 22px; padding: 0; border: 1px solid #bda9a7; border-radius: 50%; background: transparent; color: var(--brand); font-size: 12px; font-weight: 700; cursor: help; }
-    .hint::after { content: attr(data-tip); position: absolute; z-index: 3; right: 0; bottom: calc(100% + 10px); width: min(290px, 78vw); padding: 12px 14px; border-radius: 4px; background: var(--heading); color: white; font-size: 12px; font-weight: 400; line-height: 1.7; text-align: left; opacity: 0; visibility: hidden; transform: translateY(4px); transition: .18s; pointer-events: none; }
-    .hint:hover::after,.hint:focus-visible::after,.hint.open::after { opacity: 1; visibility: visible; transform: translateY(0); }
-    .hint:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-    .work-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
-    .work-card { padding: 22px; border-top: 2px solid var(--brand); background: var(--white); }
-    .work-card h3 { margin: 0 0 12px; font: 500 17px var(--serif); }
-    .work-card p { margin: 0; color: var(--muted); font-size: 17px; }
-    .teaching-story { max-width: 920px; padding: 30px 34px; border-left: 3px solid var(--brand); background: var(--white); color: var(--muted); font-size: 18px; line-height: 1.9; }
-    .teaching-story p { margin: 0 0 18px; }
-    .teaching-story p:last-child { margin-bottom: 0; }
-    .service-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-    .service { padding: 24px; border: 1px solid var(--line); }
-    .service h3 { margin: 0 0 12px; color: var(--brand); font: 500 18px var(--serif); }
-    .service p { margin: 0; color: var(--muted); font-size: 17px; }
-    .contact-box { padding: 48px 24px; text-align: center; background: #efe7df; }
-    .contact-box h2 { margin: 7px 0 12px; font: 500 30px var(--serif); }
-    .contact-box p { margin: 0 auto; max-width: 540px; color: var(--muted); font-size: 17px; }
-    footer { padding: 26px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
-    .visitor-count { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 20px auto 8px; color: var(--muted); font-size: 13px; }
-    .visitor-count img { display: block; min-height: 22px; }
-    .visitor-count-source { color: var(--muted); font-size: 10px; text-align: center; }
-    .sources { margin-top: 10px; font-size: 10px; }
-    .sources a { margin-right: 12px; text-underline-offset: 2px; }
-    @media (max-width: 760px) {
-      .wrap { width: min(100% - 34px, 1120px); }
-      .nav { min-height: 66px; }
-      .navlinks { gap: 14px; font-size: 11px; }
-      .navlinks a:nth-child(2), .navlinks a:nth-child(3) { display: none; }
-      .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); align-items: center; padding: 38px 0 48px; gap: 18px; }
-      .hero > div:first-child { min-width: 0; }
-      .hero h1 { font-size: clamp(27px, 7vw, 38px); overflow-wrap: anywhere; }
-      .hero-copy { font-size: 15px; line-height: 1.7; }
-      .hero .kicker { font-size: 9px; letter-spacing: .12em; }
-      .hero .buttons { gap: 8px; margin-top: 20px; }
-      .hero .btn { min-height: 40px; padding: 7px 12px; font-size: 12px; }
-      .photo-frame { justify-self: center; width: 100%; min-width: 0; }
-      .slider { aspect-ratio: 4 / 5; border-radius: 48% 48% 10px 10px; }
-      .photo-caption { right: -5px; bottom: 42px; padding: 9px 11px; font-size: 12px; }
-      .dots { gap: 7px; padding-top: 13px; }
-      .section { padding: 62px 0; }
-      .course-band { padding: 30px 24px; grid-template-columns: 1fr; }
-      .course-grid { grid-template-columns: 1fr; }
-      .bio-grid { grid-template-columns: 1fr; gap: 36px; }
-      .work-grid,.service-list { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; }
-    }
-    @media (max-width: 380px) {
-      .wrap { width: calc(100% - 26px); }
-      .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .76fr); gap: 12px; }
-      .hero h1 { font-size: 25px; }
-      .hero-copy { font-size: 14px; }
-      .hero .btn { padding-inline: 9px; font-size: 11px; }
-      .photo-caption { right: -3px; padding: 7px 8px; font-size: 10px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
-  </style>
+    .home-wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}.hero{padding:62px 0 78px;display:grid;grid-template-columns:1fr .88fr;align-items:center;gap:clamp(32px,7vw,86px)}.kicker{color:var(--brand);font-size:12px;font-weight:700;letter-spacing:.2em}.hero h1{margin:12px 0;font:500 clamp(42px,6vw,72px)/1.3 var(--serif);color:var(--brand)}.hero-claim{margin:0 0 22px;color:var(--heading);font:500 clamp(20px,2.8vw,30px)/1.55 var(--serif)}.hero-copy{max-width:570px;color:var(--muted);font-size:18px}.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 20px;border:1px solid var(--brand);border-radius:999px;background:var(--brand);color:var(--white);text-decoration:none;font-size:15px;transition:transform .2s}.button:hover{transform:translateY(-2px)}.button.outline{background:transparent;color:var(--brand)}.photo-frame{position:relative;width:100%;max-width:470px;justify-self:end}.slider{position:relative;overflow:hidden;aspect-ratio:4/4.7;border-radius:48% 48% 12px 12px;background:#e9e0d7}.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}.slide.active{opacity:1}.photo-caption{position:absolute;right:-16px;bottom:48px;padding:12px 18px;background:var(--white);color:var(--brand);font:16px var(--serif);box-shadow:0 8px 30px #30282c12}.dots{display:flex;justify-content:center;gap:9px;padding-top:17px}.dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#c9b9b6;cursor:pointer}.dot[aria-current=true]{width:25px;border-radius:9px;background:var(--brand)}.section{padding:76px 0;border-top:1px solid var(--line)}.section-head{margin-bottom:30px}.section-head h2{margin:6px 0 0;font:500 clamp(29px,3.5vw,42px)/1.4 var(--serif)}.section-head p{max-width:700px;margin:12px 0 0;color:var(--muted);font-size:17px}.bio-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}.bio-copy{color:var(--muted);font-size:17px}.bio-copy p{margin:0 0 16px}.bio-more{margin-top:4px}.bio-more summary{display:inline-flex;padding:7px 16px;border:1px solid var(--brand);border-radius:999px;color:var(--brand);cursor:pointer;font-size:14px;list-style:none}.bio-more summary::-webkit-details-marker{display:none}.bio-more[open] summary{margin:2px 0 18px}.credentials{display:grid;gap:22px}.credential-group{padding-bottom:18px;border-bottom:1px solid var(--line)}.credential-group h3{margin:0 0 10px;color:var(--brand);font-size:21px;letter-spacing:.06em}.credential-group ul{display:grid;gap:8px;margin:0;padding-left:20px;color:var(--muted);font-size:16px}.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.work-card{padding:22px;border-top:2px solid var(--brand);background:var(--white)}.work-card h3{margin:0 0 10px;font:500 19px var(--serif)}.item-list{display:grid;gap:5px;margin:0;padding-left:20px;color:var(--muted);font-size:16px}.plan-band{padding:36px 40px;background:var(--brand);color:var(--white);display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}.plan-band .kicker{color:#ead3d6}.plan-band h2{margin:8px 0;font:500 clamp(26px,3vw,36px)/1.4 var(--serif)}.plan-band p{max-width:680px;margin:0;color:#f2e7e7;font-size:17px}.plan-band .button{background:var(--paper);border-color:var(--paper);color:var(--brand);white-space:nowrap}.philosophy-short{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.principle,.story,.course-card{padding:23px;background:var(--white);border:1px solid var(--line)}.principle h3,.story h3,.course-card h3{margin:0 0 10px;color:var(--brand);font:500 19px/1.5 var(--serif)}.principle p,.story p,.course-card p{margin:0;color:var(--muted);font-size:16px}.long-copy{max-width:900px;margin-top:20px;padding:24px 28px;background:#efe7df}.long-copy summary{color:var(--brand);font-weight:700;cursor:pointer}.long-copy[open] summary{margin-bottom:18px}.long-copy h3{margin:26px 0 8px;font:500 21px var(--serif);color:var(--brand)}.long-copy p{color:var(--muted);font-size:16px}.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.story{padding:21px}.story-note{margin-top:17px;color:var(--muted);font-size:13px}.course-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:17px}.course-card{padding:26px}.course-card .tag{color:var(--brand);font-size:11px;letter-spacing:.12em;font-weight:700}.course-card h3{margin-top:8px;font-size:22px}.course-card p{font-size:17px}.course-card .button{margin-top:18px}.course-card.planning{background:#efe7df}.contact-box{padding:46px 24px;text-align:center;background:#efe7df}.contact-box h2{margin:7px 0 12px;font:500 30px var(--serif)}.contact-box p{max-width:650px;margin:0 auto;color:var(--muted);font-size:17px}.contact-box a{color:var(--brand)}.footer-inner{display:flex;justify-content:space-between;gap:18px}footer{padding:24px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}@media(max-width:760px){.home-wrap{width:min(100% - 34px,1120px)}.nav{gap:10px}.navlinks{gap:12px;font-size:12px;flex-wrap:wrap;justify-content:flex-end}.navlinks a:nth-child(4){display:none}.hero{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:17px;padding:38px 0 48px}.hero h1{font-size:clamp(27px,7vw,39px);overflow-wrap:anywhere}.hero-claim{font-size:19px}.hero-copy{font-size:14px;line-height:1.7}.hero .buttons{gap:8px;margin-top:18px}.hero .button{padding:7px 12px;min-height:40px;font-size:12px}.photo-frame{justify-self:center;min-width:0}.slider{aspect-ratio:4/5}.photo-caption{right:-5px;bottom:40px;padding:8px 10px;font-size:12px}.dots{gap:7px;padding-top:13px}.section{padding:58px 0}.bio-layout{grid-template-columns:1fr;gap:32px}.work-grid,.story-grid,.course-grid{grid-template-columns:1fr}.philosophy-short{grid-template-columns:1fr}.plan-band{grid-template-columns:1fr;padding:28px 23px}.footer-inner{flex-direction:column}}@media(max-width:380px){.home-wrap{width:calc(100% - 26px)}.hero{grid-template-columns:minmax(0,1fr) minmax(0,.76fr);gap:11px}.hero h1{font-size:25px}.hero-claim{font-size:17px}.hero-copy{font-size:13px}.hero .button{padding-inline:9px;font-size:11px}.photo-caption{right:-3px;padding:7px 8px;font-size:10px}}
+  .note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.note-card{display:flex;flex-direction:column;padding:20px;background:var(--white);border:1px solid var(--line);text-decoration:none;transition:transform .2s,border-color .2s}.note-card:hover{transform:translateY(-3px);border-color:var(--brand)}.note-card h3{margin:0 0 8px;color:var(--heading);font:500 19px/1.5 var(--serif)}.note-card p{margin:0 0 18px;color:var(--muted);font-size:15px}.note-card .category{margin:0 0 10px}.note-card .read-link{margin-top:auto;color:var(--brand)}@media(max-width:760px){.note-grid{grid-template-columns:1fr}}</style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="wrap nav">
-      <a class="logo" href="#top">路里子<small>RURIKO · JAPANESE</small></a>
-      <nav class="navlinks" aria-label="主要導覽">
-        <a href="#courses">線上課程</a><a href="#about">關於路里子</a><a href="#teaching">教學服務</a><a class="nav-cta" href="#contact">聯絡方式</a>
-      </nav>
-    </div>
-  </div>
+  <header class="topbar"><div class="home-wrap nav"><a class="logo" href="#top">路里子<small style="display:block;margin-top:-5px;color:var(--muted);font:9px var(--sans);letter-spacing:.25em">RURIKO · JAPANESE</small></a><nav class="navlinks" aria-label="主要導覽"><a href="#courses">線上課程</a><a href="#about">關於路里子</a><a href="#teaching">教學安排</a><a href="#philosophy">教學理念</a><a href="#notes">學習筆記</a><a href="#contact">聯絡方式</a></nav></div></header>
   <main id="top">
-    <div class="wrap hero">
+    <section class="home-wrap hero">
       <div>
         <div class="kicker">JAPANESE, IN YOUR OWN WORDS</div>
-        <h1><em>路里子 Ruriko</em></h1>
-        <p class="hero-copy">嗨，我是路里子。在日本生活十年，從研究室、職場到日常對話，陪你聽懂語言裡的細節，慢慢說出真正想說的話。</p>
-        <div class="buttons"><a class="btn outline" href="#about">認識路里子</a><a class="btn" href="#courses">看看線上課程</a></div>
+        <h1>路里子 Ruriko</h1>
+        <p class="hero-claim">在我心中，日文好的定義是：<br>能用日文做所有想做的事。</p>
+        <p class="hero-copy">我是路里子，在日本生活近十年，目前就讀北海道大學文學院博士班。從考過 N1 卻說不出想說的話，到能和朋友交心、在工作上發揮能力、和研究夥伴討論想法，我一路在學的，是怎麼把自己的意思用日文說出來。</p>
+        <p class="hero-copy">我研究文學，也教日文。我想把語言裡的細節講清楚，讓你學過的日文，真的能拿來做自己的事。</p>
+        <div class="buttons"><a class="button outline" href="#courses">看看線上課程</a><a class="button" href="/notes/">讀我的學習筆記</a></div>
       </div>
       <div class="photo-frame" aria-label="路里子的照片輪播">
-        <div class="slider" id="slider">
-          <img class="slide active" src="assets/1.jfif" alt="路里子的生活照片" fetchpriority="high">
-          <img class="slide" src="assets/3.jfif" alt="路里子的生活照片" loading="lazy">
-          <img class="slide" src="assets/4.jfif" alt="路里子的生活照片" loading="lazy">
-          <img class="slide" src="assets/5.jfif" alt="路里子的生活照片" loading="lazy">
-          <img class="slide" src="assets/6.jfif" alt="路里子的生活照片" loading="lazy">
-          <img class="slide" src="assets/7.jfif" alt="路里子的生活照片" loading="lazy">
+        <div class="slider">
+          <img class="slide active" src="/assets/1.jfif" alt="路里子的生活照片 1" fetchpriority="high">
+          <img class="slide" src="/assets/3.jfif" alt="路里子的生活照片 3" loading="lazy">
+          <img class="slide" src="/assets/4.jfif" alt="路里子的生活照片 4" loading="lazy">
+          <img class="slide" src="/assets/5.jfif" alt="路里子的生活照片 5" loading="lazy">
+          <img class="slide" src="/assets/6.jfif" alt="路里子的生活照片 6" loading="lazy">
+          <img class="slide" src="/assets/7.jfif" alt="路里子的生活照片 7" loading="lazy">
         </div>
         <div class="photo-caption">路里子。</div>
         <div class="dots" aria-label="選擇照片">
-          <button class="dot" type="button" aria-label="第 1 張照片" aria-current="true"></button>
-          <button class="dot" type="button" aria-label="第 3 張照片" aria-current="false"></button>
-          <button class="dot" type="button" aria-label="第 4 張照片" aria-current="false"></button>
-          <button class="dot" type="button" aria-label="第 5 張照片" aria-current="false"></button>
-          <button class="dot" type="button" aria-label="第 6 張照片" aria-current="false"></button>
-          <button class="dot" type="button" aria-label="第 7 張照片" aria-current="false"></button>
-        </div>
-      </div>
-    </div>
-
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">ABOUT RURIKO</div><h2>關於路里子</h2></div>
-        <div class="bio-grid">
-          <div class="bio-scroll-wrap">
-          <div class="bio-copy bio-scroll" tabindex="0" role="region" aria-label="路里子的自傳，可在此區域上下捲動">
-            <p>嗨，我是路里子！我在日本住了十年，目前在北海道大學就讀博士班，研究領域是日本近代文學及作家思想史。在台灣就讀東吳大學日文系的時候，我的校內成績很好、有Ｎ1證照，但是來日本之後卻什麼都講不出口。我的教授初次見面就跟我說「現在の日本語能力では八万字の修士論文を書くのは難しいでしょう。（以你現在的日文能力，應該是寫不出八萬字的碩士論文）」。從那之後，我就開始精進自己考試以外的日文實力，包括日常會話、學術發表以及論文寫作等。終於，順利交出了碩士論文，並且在進博班後同一位教授幫我寫推薦信時，説我「日本語には全く不自由がありません。（她在使用日文上沒有任何的障礙）」。</p>
-            <p>在日本的十年，除了要在學術界生存、需要有可以跟日本人競爭機會的學術日文以外，我也因為打工及人際關係需求，將自己的日常日文，及深聊日文練得隨心所欲。我發現很多中文直翻的日文，其實在日文中聽起來的效果跟中文預期的其實是不一樣的，也發現台灣人常常覺得日文說話都說一半，但其實對方已經說完了。這是語言之間的隔閡，而我、就是橫跨語言隔閡的成功案例。我的日文學習經歷15年，但我想將我跌跌撞撞的15年都濃縮在課程裡，變成大家學好日文的捷徑。</p>
-            <p>很多日文很好的人，從小就有強大的日文興趣，無論是動漫、日劇或旅遊等。而我在進東吳日文之前是對任何日文或日本相關的東西沒有興趣的，我只是想要學第二外語而已。我進日文系時，身邊的同學甚至有些已經考過N2，N1了，但我連五十音都不知道。但15年後的現在，我其實可以很有自信的說，我的日文能力是台灣人的前幾％。</p>
-            <p>在我心中，日文好的定義是：能用日文做所有想做的事。</p>
-            <p>在日常我有知心好友，可以一起泡湯、聽團、看棒球、旅行。在工作場域中我可以對日本客人銷售，並拿到好業績，甚至跟我買產品的客人還會特地帶禮物來送給我。而在學術領域中，我的學術能力，是可以寫出日文論文投稿期刊跟日文母語者競爭刊登機會的。</p>
-            <p>我平時都用日文思考，我的中文能力停在大學為止，其實很多很複雜的概念跟想法我想要說中文還需要先用日文表達才能翻譯成中文。</p>
-            <p>日文腦來自大家說的「語感」，一般認為「語感」是大量接觸培養出來的，但就如同我上述，我原本對日文文化是沒有任何興趣的，但我卻可以學得很好。這其實是因為我非常擅長觀察、模仿，以及分析。我在學日文上課時、或跟日文母語者相處時，其實都是先觀察他們用了什麼用法，再來背起來模仿，到這個階段其實已經會用了，但我不會滿足於此。上課的時候我會一直思考：老師說兩個文法差不多的話，那到底什麼時候要用哪一個？以及：兩個文法一個比較委婉一個比較嚴謹，那到底什麼場景對象要用哪個？這些問題都被我帶來日本了，我在日常中觀察身邊的日文母語者的用法時，會包含他們的性格及當時的狀況一起考量進去，然後思考如果是自己的話這個情況直覺會想用哪個文法？哪裡不一樣？就這樣過了十年，在人際關係上日文已經不是我的障礙、而是我的助力了。</p>
-            <p>語感很美好，但是要培養需要花費大量的成本，不管是時間或金錢。可是，我用文化邏輯解釋的文法，可以幫助各位同學從根本理解日文，在使用時不靠感覺，而是可以有意識地說出符合自己個性、具有預期效果的日文。</p>
-            <!-- <div class="bio-sign">路里子</div> -->
-          </div>
-          <div class="bio-scroll-hint" aria-hidden="true">↓ 向下滑動閱讀完整自傳</div>
-          </div>
-          <div class="credentials">
-            <div class="credential-group"><h3>學歷</h3><ul><li>東吳大學日本語文學系 學士</li><li>北海道大學文學院 碩士</li><li>北海道大學文學院 博士班在學</li></ul></div>
-            <div class="credential-group"><h3>研究與獎學金</h3><ul>
-              <li><span>大專生研究計畫研究創作獎</span><button class="hint" type="button" aria-label="了解大專生研究創作獎難度" data-tip="需提出研究計畫並完成大專生研究；成果經專業審查，另設研究創作獎肯定優良成果。屬於需要長期投入研究與寫作的競爭型成果。" aria-expanded="false">?</button></li>
-              <li><span>交流協會獎學金</span><button class="hint" type="button" aria-label="了解交流協會獎學金難度" data-tip="日本台灣交流協會獎學金依年度及類別甄選；碩博士留學生需提交申請資料並經考試與審查。獲獎代表通過正式選拔，競爭程度極高。" aria-expanded="false">?</button></li>
-              <li><span>日本文學研究領域全國發表 3 次</span><button class="hint" type="button" aria-label="了解全國學會發表難度" data-tip="和日本各地研究者競爭，一般需提交摘要或論文計畫，經學會或大會審查後獲選，並在限定時間內公開報告、回應提問。門檻依學會與場次而不同，也需要完整研究成果。" aria-expanded="false">?</button></li>
-              <li><span>日本文學全國性期刊（有審查）2 篇</span><button class="hint" type="button" aria-label="了解全國性期刊論文難度" data-tip="此類期刊面向全國研究者，稿件須經專業審查與編輯委員會評議，競爭者包括日本各地的在校研究生與研究者，刊登門檻高。" aria-expanded="false">?</button></li>
-              <li><span>日本文學校內期刊（有審查）1 篇</span><button class="hint" type="button" aria-label="了解校內期刊論文難度" data-tip="採審查制，刊載名額有限；投稿者還須具備學會會員資格。競爭者包括日本在校學生與其他研究者，稿件必須經過審查才能刊登，刊登門檻高。" aria-expanded="false">?</button></li>
-            </ul></div>
-          </div>
+          <button class="dot" type="button" aria-label="第 1 張照片" aria-current="true"></button><button class="dot" type="button" aria-label="第 2 張照片" aria-current="false"></button><button class="dot" type="button" aria-label="第 3 張照片" aria-current="false"></button><button class="dot" type="button" aria-label="第 4 張照片" aria-current="false"></button><button class="dot" type="button" aria-label="第 5 張照片" aria-current="false"></button><button class="dot" type="button" aria-label="第 6 張照片" aria-current="false"></button>
         </div>
       </div>
     </section>
 
-    <section class="section" id="experience">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">EXPERIENCE</div><h2>走過的工作現場</h2><p>在不同的現場使用日文，也把語言真正放回生活裡理解。</p></div>
-        <div class="work-grid">
-          <article class="work-card"><h3>企業與服務現場</h3><p>台灣科技業 PM／日文窗口（一年）<br>日本百貨公司翻譯<br>日本滑雪場翻譯<br>日本百貨公司櫃姐<br>日本電信公司手機業務</p></article>
-          <article class="work-card"><h3>學術與研究社群</h3><p>日本文學研究領域學術期刊編輯<br>日本文學研究領域學會會計<br>日本文學研究領域學會營運委員</p></article>
-          <article class="work-card"><h3>家教經驗與教學內容</h3><p><strong>客製化日文家教</strong><br>JLPT 日本語能力試驗 N5–N1<br>日常會話・旅遊會話<br>追星日文・動漫日文<br>工作日文・深度聊天<br>日文文學作品閱讀<br>日文哲學書閱讀<br>日文論文閱讀<br>日本工作履歷及面試指導<br>日文研究計畫指導<br>日文論文指導</p></article>
+    <section class="section" id="about"><div class="home-wrap">
+      <div class="section-head"><div class="kicker">ABOUT RURIKO</div><h2>關於路里子</h2></div>
+      <div class="bio-layout">
+        <div class="bio-copy">
+          <h3 style="font:500 22px var(--serif);color:var(--brand)">我怎麼把日文學到現在</h3>
+          <p>我進日文系的時候，連五十音都不會。後來考過了 N1，來到日本，卻發現腦袋裡學過的日文和真正要說話時需要的日文，還有一大段距離。</p>
+          <p>課本上的說明我懂。老師說「は」是強調、這個比較委婉、那個比較直接，我也都記得。但我不知道，這些說明要怎麼幫我決定下一句話。</p>
+          <details class="bio-more"><summary>繼續閱讀</summary>
+            <p>剛開始讀研究所時，指導教授也曾擔心，以我的日文能力，能不能完成八萬字的碩士論文。後來，同一位教授在推薦函裡寫下：「日本語には全く不自由がありません。」</p>
+            <p>那句話讓我重新想了一次，我到底為什麼學日文。</p>
+            <p>我想讀自己想讀的書、和別人討論研究，也想交朋友、開玩笑、說自己的想法。當我能用日文做這些事，能讓別人認識我的個性，日文就真的成為了我的能力。</p>
+            <p>在日本生活的這些年，我做過百貨公司、滑雪場的翻譯，也做過銷售；在台灣科技業當過 PM，負責日文窗口。研究室、工作現場、朋友之間的聊天，對語言的要求都不一樣。我一邊使用，也一邊觀察：同樣的意思，為什麼換個說法，對方的反應就變了？</p>
+            <p>大學時一直沒有想通的問題，就這樣在生活裡一個一個得到答案。</p>
+            <p>現在我就讀北海道大學文學院博士班，研究日本近代文學及作家思想。讀文章時，我會追問這個人為什麼這樣寫；教日文時，我也會追問這個人為什麼這樣說。文字裡的含意、人的想法，以及兩者之間的關係，是我一直在做的事情。</p>
+            <p>我想把這些理解整理出來，讓還在找方法的人，有機會少繞一些路。</p>
+          </details>
+        </div>
+        <div class="credentials">
+          <div class="credential-group"><h3>學經歷</h3><ul>
+            <li>東吳大學日本語文學系學士</li><li>北海道大學文學院碩士、博士班在學</li><li>研究領域：日本近代文學、作家思想</li><li>大專生研究計畫研究創作獎</li><li>交流協會獎學金</li><li>日本文學相關學會研究發表、審查制學術期刊論文</li><li>期刊編輯與學會事務經驗</li>
+          </ul></div>
         </div>
       </div>
-    </section>
+    </div></section>
 
-    <section class="section" id="teaching-story">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">TEACHING STORY</div><h2>教學經驗</h2></div>
-        <div class="teaching-story">
-          <p>當客製化家教的這幾年，我遇過各種程度各種需求的學生，但我90%以上都可以帶著他們進步，並讓他們有持續學習的動力。</p>
-          <p>有學生從基礎開始跟我學，後來聽得懂偶像在說什麼，去日本還跑去問玩柏青哥的阿伯有什麼中獎技巧。也有學生已經考過N1，但連自我介紹都不順暢，但在跟我上課後，可以聊自己的價值觀，甚至專業領域。最大部分的學生是學完基礎，但無法統整文法也無法活用，導致很難進入下一步的。我是行走的教科書，所以對這樣的學生我不需要用課本，我可以在對話中知道他們文法哪裡理解不足，直接在需要加深理解的時候補充。這群學生的反應常常是：原來我講得出這麼難的事！對，沒錯，其實不用學到很高級，你已經有說話的潛力了。</p>
-        </div>
+    <section class="section" id="experience"><div class="home-wrap">
+      <div class="section-head"><div class="kicker">EXPERIENCE</div><h2>走過的工作現場</h2><p>在不同的現場使用日文，也把語言真正放回生活裡理解。</p></div>
+      <div class="work-grid">
+        <article class="work-card"><h3>企業與服務現場</h3><ul class="item-list"><li>台灣科技業 PM／日文窗口（一年）</li><li>日本百貨公司翻譯</li><li>日本滑雪場翻譯</li><li>日本百貨公司櫃姐</li><li>日本電信公司手機業務</li></ul></article>
+        <article class="work-card"><h3>學術與研究社群</h3><ul class="item-list"><li>日本文學研究領域學術期刊編輯</li><li>日本文學研究領域學會會計</li><li>日本文學研究領域學會營運委員</li></ul></article>
       </div>
-    </section>
+    </div></section>
 
-    <section class="section" id="teaching">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">LESSONS & SUPPORT</div><h2>一起學習的方向</h2><p>依你的目標與程度客製規劃；不確定從哪裡開始，也可以先聊聊。</p></div>
-        <div class="service-list">
-          <article class="service"><h3>日文學習與會話</h3><p>JLPT N5–N1｜日常會話｜旅遊會話｜追星日文｜動漫日文｜工作日文｜深度聊天</p></article>
-          <article class="service"><h3>閱讀與學術日文</h3><p>日文文學作品閱讀｜日文哲學書閱讀｜日文論文閱讀｜研究計畫指導｜日文論文指導</p></article>
-          <article class="service"><h3>赴日職涯準備</h3><p>日本工作履歷撰寫｜日文履歷潤飾｜面試準備與模擬練習</p></article>
-        </div>
-      </div>
-    </section>
+    <section class="section" id="teaching"><div class="home-wrap">
+      <div class="plan-band"><div><div class="kicker">TEACHING ARRANGEMENT</div><h2>目前以主題線上課程為主</h2><p>我正在把教學中累積的理解與練習方法，做成可以反覆觀看的線上課程。目前一對一家教暫停招收新生。</p></div><a class="button" href="#courses">查看線上課程</a></div>
+    </div></section>
 
-    <section class="section" id="courses">
-      <div class="wrap">
-        <div class="course-band">
-          <div><div class="kicker">LEARN AT YOUR OWN PACE</div><h2>把日文學進生活裡</h2><p>線上課程正在準備中。從文法、語感到真實情境，讓你不只知道怎麼說，也知道在什麼時候、為什麼這樣說。</p></div>
-          <span class="btn" aria-label="線上課程即將推出">課程即將推出</span>
-        </div>
-        <div class="course-grid">
-          <article class="course-card"><span class="tag">FOUNDATION</span><h3>日文邏輯與語感</h3><p>拆解相似句型的細微差異，理解日文如何組織想法。</p></article>
-          <article class="course-card"><span class="tag">REAL CONVERSATION</span><h3>情境會話練習</h3><p>從旅行、追星到工作場景，練習自然又符合情境的表達。</p></article>
-          <article class="course-card"><span class="tag">READING ROOM</span><h3>日文深度閱讀</h3><p>陪你讀文學、哲學與論文，累積閱讀長文的能力。</p></article>
-        </div>
+    <section class="section" id="philosophy"><div class="home-wrap">
+      <div class="section-head"><div class="kicker">TEACHING PHILOSOPHY</div><h2>從理解到語感</h2><p>我想教的，是讓你理解一句話為什麼這樣說，再有意識地選擇符合自己個性、具有預期效果的日文。</p></div>
+      <div class="philosophy-short">
+        <article class="principle"><h3>凡人的逆襲</h3><p>我小時候對日文沒有興趣，也不是天生就很會模仿的人。從連五十音都不會，到用日文生活、工作、研究，我累積了很多方法，也經歷過很多「別人都說這樣做，可是我做不到」的時候。我想把找到方法的過程，整理成你能試著做的練習。</p></article>
+        <article class="principle"><h3>在實用與邏輯中尋找平衡</h3><p>「這個比較委婉，那個比較直接。」我的課會繼續往下問：你想讓對方知道什麼？你們是什麼關係？這個場合，為什麼會用這種說法？把這些連起來，文法才會變成你能拿來表達的東西。</p></article>
+        <article class="principle"><h3>不討好，但也不討厭的日文</h3><p>我想教你理解日文表達的差別，知道怎麼表達自己的態度，也知道說法可能會讓對方怎麼理解你。</p></article>
       </div>
-    </section>
+      <details class="long-copy"><summary>閱讀完整教學理念</summary>
+        <h3>一句話，為什麼要這樣說？</h3>
+        <p>在研究的時候，我拒絕不求甚解。所以在教學上，我也不允許自己把尚未理解的東西，以模稜兩可的方式教給學生。</p>
+        <p>以前學文法，聽到「は」有強調的作用，或是某個說法比較委婉，我懂那個說明，卻不知道自己什麼時候要用。後來到了日本，我就一直觀察：他現在為什麼要這樣說？換成另一個說法，聽起來會有什麼不一樣？</p>
+        <p>我很喜歡把這些帶進課堂。兩個文法翻成中文好像差不多，對方聽起來卻可能是在關心、在催促，或是在表示自己不太高興。我會連同當時的情境、說話的目的和文化背景一起講，讓學生知道差別從哪裡來。</p>
+        <p>有時候不是單字或文法不會，而是少了這一層理解。把它弄清楚，原本只記得中文翻譯的說法，就開始有了可以使用的場合。</p>
+        <h3>先看目的，再選說法</h3>
+        <p>我會先問學生，你是想說服對方、理解對方，還是讓對方知道你的感受？再一起看，什麼說法能做到這件事。</p>
+        <p>最後說出來的日文，逐字翻回中文，可能和原本很不一樣。但考慮到當時的情境、彼此的關係，以及對方會怎麼理解，那就是你的想法翻成日文之後的樣子。</p>
+        <p>所以我在意的，也包括那些「文法沒錯，可是意思沒有傳到」的時候。學生原本想表達什麼？現在這句話讓對方聽到了什麼？我們要回到這裡，才知道該怎麼改。</p>
+        <h3>不討好，但也不討厭的日文</h3>
+        <p>我很重視能不能用日文做自己。想開玩笑就能開玩笑，有不同意見就能說明自己的想法，遇到不願意接受的事情，也能表達自己的態度。</p>
+        <p>這需要理解對方怎麼聽、怎麼想。中文裡自然的一句話，換成日文可能顯得強硬；你以為還不夠明白的說法，對方卻可能已經懂了。知道這些，才能決定自己要用哪一種方式說。</p>
+        <p>我想教的「不討好，但也不討厭」，就是讓你保有自己的個性，同時更有把握地傳達意思。哪裡需要明講，哪裡已經不用再補，哪個說法比較符合你的態度，這些都可以拿出來理解、練習。你說的話，應該由你自己決定。</p>
+        <h3>我認為的「語感」</h3>
+        <p>有人問為什麼這樣說，得到的答案是「語感」。可是對正在學的人來說，問題正是還沒有那個感覺。</p>
+        <p>我想把可以理解的部分先講清楚：這句話通常出現在哪裡？說話的人想表達什麼？換成另一種說法，又可能給人什麼感覺？再透過例子和練習，把這些判斷用熟。</p>
+        <p>當你逐漸理解日文裡的思考方式，知道不同情境下可以怎麼選，用久了，不需要一項一項想，也能自然地說出來。這是我認為的語感，也是我想帶學生走的過程。</p>
+        <h3>學習的樂趣，可以由老師提供</h3>
+        <p>有些人有心學，卻沒有完整的時間、適合的環境，或剛好適合自己的方法。能不能努力，也跟這些條件有關。</p>
+        <p>在家教課裡，我抱著這樣的想法：努力很重要，但能努力是緣分。我就是緣分。</p>
+        <p>只要學生願意努力，我就想盡辦法找適合他的方式。哪個說明聽不懂，就換個例子；哪種練習做不下去，就看看卡在哪裡。我會一直觀察，告訴他哪些地方進步了，哪些地方需要再練。</p>
+        <p>做線上課程，我也把這件事放進設計裡。說明之後要有示範，示範之後要知道怎麼練。我想讓每個主題都有一段自己的短劇，有情境、有記憶點，也讓人願意看第二次、第三次。</p>
+        <p>前言裡可以好好談我的想法。到了第二次想練促音的時候，你也應該能直接找到促音那一段。看懂一遍之後，要怎麼繼續練，我同樣在意。</p>
+      </details>
+      <div class="section-head" style="margin:48px 0 22px"><h2 style="font-size:30px">學生的故事</h2><p>每個人來找我的理由都不一樣。有的人想開口，有的人想把工作和研究講清楚，也有人後來才發現，日文可以用在原本沒想到的地方。以下是過去家教課裡的學習經驗。</p></div>
+      <div class="story-grid">
+        <article class="story"><h3>去日本，從不會講到交朋友</h3><p>有個學生從五十音開始跟我學。剛開始上課那陣子，他去日本出差，還什麼都不會講；後來再去日本旅遊，已經能交到日本朋友、一起玩了。我很喜歡看到這種變化。學過的東西真的用出來之後，旅行裡可以發生的事，也變多了。</p></article>
+        <article class="story"><h3>原本沒打算考試，後來考過 N2</h3><p>有一位學生來找我時大約是 N5 程度，沒有考試目標，只想把日文學好。我讓他每週寫作文、跟讀，上課也用日文對話。他自己每天都會複習、練習。後來他決定考 N2，考過了，分數還蠻高的。那段時間他做的練習，也讓聽說讀寫一起進步。</p></article>
+        <article class="story"><h3>學到 N3，卻不知道怎麼繼續</h3><p>我也遇過學到 N3，文法卻全部亂在一起的學生。會話時一直丟單字，不知道怎麼進步，又沒有心力從頭讀。跟我上課後，慢慢把文法梳理起來，開始能正常對話。這種卡住很容易讓人懷疑自己，但他其實已經學過不少東西，還需要把它們接起來。</p></article>
+        <article class="story"><h3>從中英文，到全日文對話</h3><p>有學生已經考過 N1，剛開始會話課時，卻還是用英文和中文跟我說話。上課一段時間後，他可以從頭到尾用日文和我對話，也開始用出課堂上學過的句型，連工作都受益了。檢定考過以後，還有很多可以繼續練的事；那些原本只認得的日文，也可以慢慢變成自己說得出的話。</p></article>
+        <article class="story"><h3>會話課，聊到免疫系統和稅法</h3><p>我的學生裡，有人在生技公司工作，會用日文跟我說明免疫系統和臨床實驗流程；有法律系學生跟我聊法律知識，也有會計師跟我聊稅法。會話的內容可以走得很深。他們把自己的專業講給我聽，我們也一起確認，怎麼用日文把那些意思說清楚。</p></article>
+        <article class="story"><h3>從專業閱讀，到申請研究生</h3><p>有個想去日本讀碩士班的學生，先跟我讀專業書籍、練習翻譯，找出誤讀的地方。後來他決定申請研究生，我陪他整理研究計畫、聯絡老師、準備面試表述。他反覆修改，把研究動機、文獻回顧和預期成果連成完整的計畫。最後，老師接納了他以研究生身分前往學習。</p></article>
+        <article class="story"><h3>真的和偶像說上話了</h3><p>有個學生跟我學了兩年半。一開始是因為喜歡動漫、聽團，後來喜歡上日本偶像，去了簽名會，真的和偶像說上話了。他覺得，還好自己有學日文。這個能力，在一開始沒有預想到的地方派上用場了。聽到這件事，我很開心。</p></article>
+      </div>
+      <p class="story-note">摘自我過往的一對一家教紀錄，由我整理轉述。</p>
+    </div></section>
 
-    <section class="section" id="contact">
-      <div class="wrap contact-box">
-        <div class="kicker">LET'S TALK</div>
-        <h2>讓日文，帶你去想去的地方。</h2>
-        <p>線上課程與個別教學資訊，歡迎透過客服信箱聯絡。</p>
-        <div class="buttons" style="justify-content:center">
-          <a class="btn" href="mailto:Ruriko.nihonngo@gmail.com">客服信箱：Ruriko.nihonngo@gmail.com</a>
-        </div>
+    <section class="section" id="courses"><div class="home-wrap">
+      <div class="section-head"><div class="kicker">ONLINE COURSES</div><h2>線上課程</h2><p>把日文學進生活裡，依照自己的步調學習。</p></div>
+      <div class="course-grid">
+        <article class="course-card"><span class="tag">發音課程</span><h3>外國人發音天花板的秘密</h3><p>聖誕節聚餐，羽仁男搭訕了其他女生，路里子生氣了。這場吵架，會成為我們的發音練習。<br><br>同一句話，帶著中文的發音習慣會怎麼念？調整之後，我怎麼念？日本人羽仁男又怎麼念？我會把差別挑出來，告訴你可以注意哪裡、怎麼試著改。<br><br>從嘴型、吐氣量到節奏、長音與促音，配上五十音示範、單字教材和跟讀音檔。剛開始學的人有地方入門，已經會說的人，也可以重新檢查自己的發音習慣。</p><a class="button" href="mailto:Ruriko.nihonngo@gmail.com?subject=%E7%99%BC%E9%9F%B3%E8%AA%B2%E7%A8%8B%E8%B3%87%E8%A8%8A">課程資訊請寄信詢問</a></article>
+        <article class="course-card planning"><span class="tag">規劃中</span><h3>《自學寶典》</h3><p>想學日文，卻要顧小孩、下班已經很累，單字背了又忘。《自學寶典》想把學習方法本身講清楚，讓你依自己的生活條件，找到做得下去的練習方式。</p><a class="button outline" href="/courses/self-study/">看看課程規劃</a></article>
       </div>
-    </section>
+      <div class="section-head" style="margin:42px 0 18px"><h2 style="font-size:29px">沒有完結篇的日文課</h2><p>我常說，我的日文能力是一個翻不完的抽屜。從基礎文法、會話，到小說、思想與學術閱讀，我還有很多東西想教。接下來也在規劃敬語與常體切換、追星日文、《N3的你其實很會說》，以及小說閱讀。新主題會依正式安排再更新。</p></div>
+    </div></section>
+
+    <section class="section" id="notes"><div class="home-wrap">
+      <div class="section-head"><div class="kicker">NOTES</div><h2>日文學習筆記</h2><p>有些是考試，有些是說話，有些是以前聽懂說明、過了很久才真正想通的事。</p></div>
+      <div class="note-grid">
+        <a class="note-card" href="/notes/n1-foundations/"><span class="category">日檢與文法</span><h3>都要考 N1 了，怎麼還在教基礎文法？</h3><p>N1 的文章很難，卡住的地方卻可能是早就學過的助詞、動詞變化。從一個文法組合句開始，看看我怎麼帶學生拆句子，把分開背過的知識連起來。</p><span class="read-link">閱讀文章 →</span></a>
+        <a class="note-card" href="/notes/n1-speaking/"><span class="category">日檢與會話</span><h3>考過 N1，為什麼還是說不出口？</h3><p>考過檢定，遇到日本人卻連今天發生什麼事都說不出來，之前學的日文到底去哪了？從我的會話課談起，看看怎麼找出卡點，把已經懂的東西用起來。</p><span class="read-link">閱讀文章 →</span></a>
+        <a class="note-card" href="/notes/reading-to-speaking/"><span class="category">自學與閱讀</span><h3>不想看動漫、日劇，我怎麼把日文學好？</h3><p>學日文一定要追動漫、看日劇嗎？我當年沒這些興趣，靠閱讀找到自己的路。從挑材料、整理想法到擬稿開口，分享我把書上的日文用出來的練習。</p><span class="read-link">閱讀文章 →</span></a>
+        <a class="note-card" href="/notes/nihongo-jozu/"><span class="category">發音與交流</span><h3>日本人說你日文很好，是在客套嗎？</h3><p>被說「日文很好」就表示其實不好？沒被稱讚才代表融入了？我想先問，你們當時到底在聊什麼。比起替一句稱讚判分數，我更在意自己的日文能不能讓對話繼續下去。</p><span class="read-link">閱讀文章 →</span></a>
+        <a class="note-card" href="/notes/keigo-distance/"><span class="category">敬語與人際關係</span><h3>一直跟你說敬語，就是跟你不熟嗎？</h3><p>有些朋友明明很要好，說話卻一直用敬語；有些人當面不用，傳 LINE 又用了。這些年在日本生活，我發現敬語和距離感的關係，比「熟了就改常體」複雜得多。</p><span class="read-link">閱讀文章 →</span></a>
+        <a class="note-card" href="/notes/study-with-your-life/"><span class="category">自學與學習方法</span><h3>日文學不下去，真的只是你不夠認真嗎？</h3><p>有心學日文，卻被時間、教材和練習方式卡住，除了再努力一點，還能怎麼辦？從家教課的一段對話，以及我過去分享的學習經驗，談談如何把學習放進生活。</p><span class="read-link">閱讀文章 →</span></a>
+      </div>
+      <div class="buttons"><a class="button outline" href="/notes/">閱讀全部六篇文章</a></div>
+    </div></section>
+
+    <section class="section" id="contact"><div class="home-wrap contact-box">
+      <div class="kicker">CONTACT</div><h2>讓日文，帶你去想去的地方。</h2>
+      <p>課程購買、帳號或網站使用問題，歡迎寄信至<br><a href="mailto:Ruriko.nihonngo@gmail.com">Ruriko.nihonngo@gmail.com</a>。目前一對一家教暫停招收新生。</p>
+    </div></section>
   </main>
-  <footer><div class="wrap"><div class="footer-inner"><span>© 2026 路里子 Ruriko</span><span>在語言裡，成為更自在的自己。</span></div>
-    <div class="visitor-count"><span>本站瀏覽次數</span><img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fruriko-nihonngo.github.io%2F&amp;label=%E8%A8%AA%E5%AE%A2&amp;icon=eye&amp;color=%2378263F&amp;message=%E7%B4%AF%E8%A8%88&amp;style=flat&amp;tz=Asia%2FTaipei" alt="本站今日與累計瀏覽次數" loading="lazy"></div>
-    <div class="visitor-count-source">計數服務由 <a href="https://hitscounter.dev/" target="_blank" rel="noopener">HitsCounter.dev</a> 提供（徽章同時顯示今日與累計次數）</div>
-    <div class="sources">事蹟說明參考：<a href="https://www.koryu.or.jp/Portals/0/taipei/2026/0202/CH_guideline_2027.pdf" target="_blank" rel="noopener">日本台灣交流協會獎學金簡章</a><a href="https://www.jstage.jst.go.jp/article/jims/12/1/12_1/_article/-char/ja/" target="_blank" rel="noopener">日本文學與日本語學會發表研究</a><a href="https://sophia-kokubun.jp/" target="_blank" rel="noopener">學術期刊審查流程範例</a></div>
-  </div></footer>
+  <footer><div class="home-wrap footer-inner"><span>© 2026 路里子 Ruriko</span><span>在語言裡，成為更自在的自己。</span></div></footer>
   <script>
     (() => {
       const slides = [...document.querySelectorAll('.slide')];
       const dots = [...document.querySelectorAll('.dot')];
       const frame = document.querySelector('.photo-frame');
-      let current = 0;
-      let timer;
+      let current = 0, timer;
       const show = (index) => {
         current = (index + slides.length) % slides.length;
         slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
@@ -295,25 +168,7 @@
       frame.addEventListener('focusin', () => clearInterval(timer));
       frame.addEventListener('focusout', reset);
       start();
-      const bioScroll = document.querySelector('.bio-scroll');
-      const bioWrap = document.querySelector('.bio-scroll-wrap');
-      const updateBioScrollHint = () => bioWrap.classList.toggle('at-end', bioScroll.scrollTop + bioScroll.clientHeight >= bioScroll.scrollHeight - 4);
-      bioScroll.addEventListener('scroll', updateBioScrollHint, { passive: true });
-      updateBioScrollHint();
-      document.querySelectorAll('.hint').forEach((button) => button.addEventListener('click', () => {
-        const open = button.classList.toggle('open');
-        button.setAttribute('aria-expanded', String(open));
-      }));
-      document.addEventListener('click', (event) => {
-        if (!event.target.closest('.hint')) document.querySelectorAll('.hint.open').forEach((button) => { button.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); });
-      });
     })();
   </script>
 </body>
 </html>
-
-
-
-
-
-
